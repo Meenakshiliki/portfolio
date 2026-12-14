@@ -1,58 +1,655 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cheepurupalli Meenakshi | Portfolio</title>
   <meta name="description" content="Portfolio of Cheepurupalli Meenakshi — B.Tech 2nd Year CSE (Data Science) student at Avanthi Institute of Engineering & Technology." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#090d16',
-            slatecard: '#0f1623',
-            slateborder: '#1e293b',
-            accent: '#38bdf8',
-            accent2: '#818cf8',
-          }
-        }
-      }
-    }
-  </script>
   <style>
+    :root {
+      --bg: #090d16;
+      --card: #0f1623;
+      --card-hover: #131c2e;
+      --border: #1e293b;
+      --border-hover: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #cbd5e1;
+      --sky: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
     body {
-      background-color: #090d16;
-      color: #f8fafc;
+      background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 32%),
-        radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.08), transparent 35%);
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 88% 20%, rgba(129, 140, 248, 0.08), transparent 35%);
+      overflow-x: hidden;
     }
-    .glass-card {
-      background: rgba(15, 22, 35, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.65);
-      transition: all 0.25s ease;
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
-    .glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.55);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -12px rgba(2, 132, 199, 0.22);
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .grid-bg {
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.94);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--sky);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      font-size: 0.9rem;
+      color: var(--subtle);
+    }
+
+    .nav-links a:hover {
+      color: var(--sky);
+    }
+
+    .btn-sm {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 84px;
+      border-bottom: 1px solid var(--border);
       background-size: 36px 36px;
       background-image:
-        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+        linear-gradient(to right, rgba(30, 41, 59, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.28) 1px, transparent 1px);
     }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #67e8f9, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      color: #7dd3fc;
+      font-size: 0.96rem;
+    }
+
+    .bio {
+      margin-top: 20px;
+      max-width: 780px;
+      color: var(--subtle);
+      font-size: 1.03rem;
+    }
+
+    .bio strong {
+      color: #fff;
+    }
+
+    .bio .cgpa {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: var(--sky);
+      color: #06101d;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sky);
+      color: #fff;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .sec-kicker.indigo {
+      color: var(--indigo);
+    }
+
+    .sec-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 6px;
+      margin-bottom: 32px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+
+    .badge.indigo {
+      background: rgba(129, 140, 248, 0.12);
+      border-color: rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+    }
+
+    .live-tag {
+      color: var(--emerald);
+      font-size: 0.78rem;
+    }
+
+    .card h3 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--subtle);
+      font-size: 0.93rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      background: #172033;
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+    }
+
+    .card-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #7dd3fc;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .link-btn.indigo {
+      color: #a5b4fc;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills */
+    .skill-card h4 {
+      color: #7dd3fc;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-card ul {
+      list-style: none;
+      color: var(--subtle);
+      font-size: 0.88rem;
+    }
+
+    .skill-card li {
+      margin-bottom: 8px;
+    }
+
+    /* Education */
+    .edu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .edu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .edu-top h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .year-pill {
+      background: #172033;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .score {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--emerald);
+    }
+
+    .highlight-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .highlight-list li {
+      border-left: 2px solid var(--sky);
+      padding-left: 14px;
+    }
+
+    .highlight-list li:nth-child(2) {
+      border-color: var(--indigo);
+    }
+
+    .highlight-list li:nth-child(3) {
+      border-color: var(--emerald);
+    }
+
+    .highlight-list strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #fff;
+    }
+
+    .highlight-list span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-section {
+      padding: 72px 0;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 46px 26px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 2rem;
+      margin-top: 6px;
+    }
+
+    .contact-box p {
+      max-width: 560px;
+      margin: 12px auto 0;
+      color: var(--subtle);
+      font-size: 0.95rem;
+    }
+
+    .contact-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-wa {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+    }
+
+    .btn-wa:hover {
+      background: rgba(52, 211, 153, 0.22);
+    }
+
+    #copyToast {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--emerald);
+      min-height: 20px;
+    }
+
+    .contact-meta {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px 16px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Resume Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: #0f172a;
+      width: 100%;
+      max-width: 780px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .modal-bar span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-print {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-close {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .resume-body {
+      padding: 32px 36px;
+    }
+
+    .resume-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 14px;
+    }
+
+    .resume-header h1 {
+      font-size: 1.65rem;
+      color: #0f172a;
+    }
+
+    .resume-role {
+      color: #0369a1;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+
+    .resume-contact {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 6px;
+    }
+
+    .resume-sec {
+      margin-top: 18px;
+    }
+
+    .resume-sec h2 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .resume-sec p, .resume-item {
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    .resume-item {
+      margin-bottom: 10px;
+    }
+
+    .resume-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-4, .edu-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 54px 0 60px;
+      }
+      .resume-body {
+        padding: 22px 20px;
+      }
+    }
+
     @media print {
       body * {
         visibility: hidden;
@@ -65,83 +662,381 @@
         left: 0;
         top: 0;
         width: 100%;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        padding: 24px !important;
-        box-shadow: none !important;
-      }
-      .no-print {
-        display: none !important;
+        padding: 16px;
       }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
+<body>
 
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="#" class="font-mono text-lg font-semibold tracking-tight text-white">
-        meena<span class="text-sky-400">.dev</span>
-      </a>
-
-      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
-        <a href="#projects" class="transition hover:text-sky-400">Live Projects</a>
-        <a href="#sih" class="transition hover:text-sky-400">SIH 2026</a>
-        <a href="#skills" class="transition hover:text-sky-400">Skills</a>
-        <a href="#education" class="transition hover:text-sky-400">Education</a>
-        <a href="#contact" class="transition hover:text-sky-400">Contact</a>
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand mono">meena<span>.dev</span></a>
+      <nav class="nav-links">
+        <a href="#projects">Live Projects</a>
+        <a href="#sih">SIH 2026</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </nav>
-
-      <div class="flex items-center gap-3">
-        <button onclick="openResumeModal()" class="rounded-lg border border-sky-400/40 bg-sky-400/10 px-4 py-2 font-mono text-xs font-medium text-sky-300 transition hover:bg-sky-400/20">
-          Resume
-        </button>
-      </div>
+      <button class="btn-sm mono" onclick="openResumeModal()">Resume</button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden border-b border-slate-800/70 grid-bg">
-    <div class="mx-auto max-w-6xl px-6 py-20 md:py-28">
-      <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium text-emerald-300 mb-6">
-        <span class="relative flex h-2 w-2">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
-        </span>
-        Open to Web Development, Data Analyst & Data Science Internships
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="status-pill">
+        <span class="dot"></span>
+        Open to Web Development, Data Analyst &amp; Data Science Internships
       </div>
 
-      <h1 class="max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl leading-tight">
-        Hi, I’m <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">Cheepurupalli Meenakshi</span>
-      </h1>
+      <h1>Hi, I’m <span class="gradient-text">Cheepurupalli Meenakshi</span></h1>
 
-      <p class="mt-4 font-mono text-sm sm:text-base text-sky-300/90">
-        B.Tech 2nd Year – CSE (Data Science) | Web Developer & Aspiring Data Scientist
+      <p class="subtitle mono">B.Tech 2nd Year – CSE (Data Science) | Web Developer &amp; Aspiring Data Scientist</p>
+
+      <p class="bio">
+        I’m a 2nd-year B.Tech Computer Science &amp; Data Science student at <strong>Avanthi Institute of Engineering &amp; Technology</strong> (Makavarapalem, Anakapalli) with a <span class="cgpa">9.3 CGPA</span>. My goal is to grow as a Web Developer, Data Analyst, and Data Scientist—building practical web applications and data-driven solutions while continuously mastering new technologies.
       </p>
 
-      <p class="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-slate-300">
-        I’m a 2nd-year B.Tech Computer Science & Data Science student at <span class="text-white font-medium">Avanthi Institute of Engineering & Technology</span> (Makavarapalem, Anakapalli) with a <span class="text-sky-300 font-semibold">9.3 CGPA</span>. My goal is to grow as a Web Developer, Data Analyst, and Data Scientist—building practical web applications and data-driven solutions while continuously mastering new technologies.
-      </p>
-
-      <div class="mt-9 flex flex-wrap items-center gap-4">
-        <button onclick="openResumeModal()" class="rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400">
-          View / Download Resume
-        </button>
-        <a href="https://github.com/Meenakshiliki" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-white">
-          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openResumeModal()">View / Download Resume</button>
+        <a class="btn-outline" href="https://github.com/Meenakshiliki" target="_blank" rel="noopener noreferrer">
+          GitHub Profile ↗
         </a>
-        <a href="#contact" class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-white">
-          Contact Me
-        </a>
+        <a class="btn-outline" href="#contact">Contact Me</a>
       </div>
     </div>
   </section>
 
-  <!-- 01 / Live Deployments -->
-  <section id="projects" class="mx-auto max-w-6xl px-6 py-20 border-b border-slate-800/70">
-    <div class="mb-10">
-      <p class="font-mono text-xs uppercase tracking-widest text-sky-400">01 / Live Deployments</p>
-      <h2 class="mt-2 text-3xl font-bold text-white">Featured Web Application</h2>
-      <p class="mt-2 text-sm text-slate-400">Collaboratively built & deployed live for real campus usage.</p>
+  <!-- 01 / Live Projects -->
+  <section id="projects" class="block">
+    <div class="container">
+      <div class="sec-kicker mono">01 / Live Deployments</div>
+      <h2 class="sec-title">Featured Web Application</h2>
+      <p class="sec-desc">Collaboratively built &amp; deployed live for real campus usage.</p>
+
+      <article class="card">
+        <div class="badge-row">
+          <span class="badge mono">Campus Utility • Collaborative Build</span>
+          <span class="live-tag mono">● Live on GitHub Pages</span>
+        </div>
+
+        <h3>Avanthi Institute – Digital Notice Board</h3>
+        <p>
+          A centralized online announcement and communication web platform built for Avanthi Institute of Engineering &amp; Technology. Features dedicated Admin and Student portals, bilingual support (English &amp; Hindi), real-time notice publishing, student verification with login/logout activity logs, and instant WhatsApp query integration.
+        </p>
+
+        <div class="tags mono">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+
+        <div class="card-footer">
+          <a class="link-btn" href="https://durgagovind1443.github.io/digital-announcements/" target="_blank" rel="noopener noreferrer">
+            Launch Live Site ↗
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02 / SIH 2026 -->
+  <section id="sih" class="block">
+    <div class="container">
+      <div class="sec-kicker indigo mono">02 / Hackathon Architecture</div>
+      <h2 class="sec-title">Smart India Hackathon (SIH) 2026</h2>
+      <p class="sec-desc">Solution architectures &amp; problem statement pitch decks • Click to view PDFs</p>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge indigo mono">PS ID: SIH26248 • Software</span>
+            <span class="tag mono">Smart Automation</span>
+          </div>
+          <h3>Tactical Comms Trainer: Decision-Making Under EW Blackouts</h3>
+          <p>
+            A real-time tactical simulation platform featuring Instructor and Trainee consoles on a 2D map. Simulates electronic warfare (EW) signal degradation, latency, packet loss, and radio blackouts while capturing trainee decision rationale and generating automated After-Action Review (AAR) reports.
+          </p>
+          <div class="tags mono">
+            <span class="tag">Node.js</span>
+            <span class="tag">Socket.io</span>
+            <span class="tag">Leaflet.js</span>
+            <span class="tag">Firebase</span>
+          </div>
+          <div class="card-footer">
+            <a class="link-btn indigo" href="https://drive.google.com/file/d/1v14izGNalVdN1QU-uWrpKn2tJ_YIXZL2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+              Open Pitch Deck (PDF) ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="badge-row">
+            <span class="badge indigo mono">PS ID: SIH26115 • Software</span>
+            <span class="tag mono">MedTech / HealthTech</span>
+          </div>
+          <h3>Smart Medical Waste System</h3>
+          <p>
+            A traceable point-of-care biomedical waste collection and segregation workflow. Combines QR/RFID ward scanning, assistive AI mismatch alerts with mandatory human staff confirmation, offline edge queueing, and an auditable hospital supervisor dashboard.
+          </p>
+          <div class="tags mono">
+            <span class="tag">Python / FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">IoT / MQTT</span>
+            <span class="tag">Analytics Dashboard</span>
+          </div>
+          <div class="card-footer">
+            <a class="link-btn indigo" href="https://drive.google.com/file/d/1kkNcWg2-9cpUNbiZ4oByIokqK3AUoUYj/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+              Open Pitch Deck (PDF) ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Skills -->
+  <section id="skills" class="block">
+    <div class="container">
+      <div class="sec-kicker mono">03 / Capabilities</div>
+      <h2 class="sec-title">Focus Areas &amp; Technical Stack</h2>
+      <p class="sec-desc">Core domains and tools I work with.</p>
+
+      <div class="grid-4">
+        <div class="card skill-card">
+          <h4 class="mono">Web Development</h4>
+          <ul>
+            <li>• HTML5 &amp; CSS3</li>
+            <li>• JavaScript (ES6+)</li>
+            <li>• Responsive UI Design</li>
+            <li>• Portal &amp; Dashboard Flows</li>
+          </ul>
+        </div>
+
+        <div class="card skill-card">
+          <h4 class="mono">Data Science &amp; Analytics</h4>
+          <ul>
+            <li>• Python Foundations</li>
+            <li>• Data Analysis &amp; Exploration</li>
+            <li>• Statistical Foundations</li>
+            <li>• Structured Problem Solving</li>
+          </ul>
+        </div>
+
+        <div class="card skill-card">
+          <h4 class="mono">Backend &amp; Databases</h4>
+          <ul>
+            <li>• Firebase Realtime Database</li>
+            <li>• C Programming</li>
+            <li>• Authentication &amp; Logs</li>
+            <li>• API &amp; System Architecture</li>
+          </ul>
+        </div>
+
+        <div class="card skill-card">
+          <h4 class="mono">Tools &amp; Collaboration</h4>
+          <ul>
+            <li>• Git &amp; GitHub Pages</li>
+            <li>• VS Code &amp; Google Colab</li>
+            <li>• Rapid Prototyping</li>
+            <li>• Team Hackathon Execution</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Education -->
+  <section id="education" class="block">
+    <div class="container">
+      <div class="sec-kicker mono">04 / Background</div>
+      <h2 class="sec-title">Education &amp; Hackathon Experience</h2>
+      <p class="sec-desc">Academic record and collaborative project milestones.</p>
+
+      <div class="edu-grid">
+        <div class="edu-stack">
+          <div class="card">
+            <div class="edu-top">
+              <h4>B.Tech – CSE (Data Science)</h4>
+              <span class="year-pill mono">2025 – 2029</span>
+            </div>
+            <p>Avanthi Institute of Engineering and Technology, Makavarapalem, Anakapalli</p>
+            <div class="score mono">Current CGPA: 9.3 / 10</div>
+          </div>
+
+          <div class="card">
+            <div class="edu-top">
+              <h4>Intermediate (Class XII)</h4>
+              <span class="year-pill mono">2023 – 2024</span>
+            </div>
+            <p>MJPAPBCWER Govt. Junior College</p>
+            <div class="score mono">Score: 9.0 CGPA</div>
+          </div>
+
+          <div class="card">
+            <div class="edu-top">
+              <h4>Secondary School (Class X – SSC)</h4>
+              <span class="year-pill mono">2022</span>
+            </div>
+            <p>DAVC Public School</p>
+            <div class="score mono" style="color:#94a3b8;">Score: 7.4 GPA / 74%</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 class="mono" style="color:#a5b4fc; font-size:0.85rem; text-transform:uppercase;">Highlights &amp; Participation</h4>
+          <ul class="highlight-list">
+            <li>
+              <strong>Smart India Hackathon (SIH) 2026</strong>
+              <span>Contributed to two national software problem statements (SIH26248 &amp; SIH26115) covering tactical simulation and healthcare waste analytics.</span>
+            </li>
+            <li>
+              <strong>College Hackathon Team Builder</strong>
+              <span>Collaborated in a student developer team to build and deploy the live Avanthi Digital Notice Board web portal.</span>
+            </li>
+            <li>
+              <strong>Strong Academic Standing</strong>
+              <span>Maintaining a 9.3 CGPA in B.Tech Computer Science &amp; Engineering (Data Science).</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-box">
+        <div class="sec-kicker mono">05 / Connect</div>
+        <h2>Let’s Work Together</h2>
+        <p>
+          Looking for a dedicated Web Development, Data Analyst, or Data Science intern? Reach out directly via Email or WhatsApp.
+        </p>
+
+        <div class="contact-actions">
+          <a class="btn-primary" href="mailto:meenakshicheepurupalli3@gmail.com">Open Email App</a>
+          <a class="btn-wa" href="https://wa.me/917815872417" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          <button class="btn-outline mono" onclick="copyEmail()">Copy Email</button>
+        </div>
+
+        <div id="copyToast" class="mono"></div>
+
+        <div class="contact-meta mono">
+          meenakshicheepurupalli3@gmail.com • +91 78158 72417 • Anakapalli, Andhra Pradesh
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Cheepurupalli Meenakshi • Deployed on GitHub Pages
+  </footer>
+
+  <!-- Resume Modal -->
+  <div id="resumeModal" class="modal-backdrop" onclick="if(event.target === this) closeResumeModal()">
+    <div class="modal-card">
+      <div class="modal-bar">
+        <span class="mono">RESUME PREVIEW • SAVE AS PDF</span>
+        <div class="modal-btns">
+          <button class="btn-print" onclick="window.print()">Save / Print PDF</button>
+          <button class="btn-close" onclick="closeResumeModal()">Close</button>
+        </div>
+      </div>
+
+      <div id="resumePrintable" class="resume-body">
+        <div class="resume-header">
+          <h1>CHEEPURUPALLI MEENAKSHI</h1>
+          <div class="resume-role">B.Tech 2nd Year – Computer Science &amp; Engineering (Data Science)</div>
+          <div class="resume-contact">
+            Anakapalli, Andhra Pradesh • +91 78158 72417 • meenakshicheepurupalli3@gmail.com • github.com/Meenakshiliki
+          </div>
+        </div>
+
+        <div class="resume-sec">
+          <h2>Career Objective</h2>
+          <p>
+            Motivated 2nd-year B.Tech CSE (Data Science) undergraduate (9.3 CGPA) seeking internship opportunities in Web Development, Data Analytics, and Data Science to apply programming, analytical, and collaborative problem-solving skills to real-world projects.
+          </p>
+        </div>
+
+        <div class="resume-sec">
+          <h2>Education</h2>
+          <div class="resume-item">
+            <div class="resume-row"><span>B.Tech in CSE (Data Science) — 9.3 CGPA</span><span>2025 – 2029</span></div>
+            <div>Avanthi Institute of Engineering and Technology, Makavarapalem, Anakapalli</div>
+          </div>
+          <div class="resume-item">
+            <div class="resume-row"><span>Intermediate (Class XII) — 9.0 CGPA</span><span>2023 – 2024</span></div>
+            <div>MJPAPBCWER Govt. Junior College</div>
+          </div>
+          <div class="resume-item">
+            <div class="resume-row"><span>Secondary School (Class X – SSC) — 7.4 GPA</span><span>2022</span></div>
+            <div>DAVC Public School</div>
+          </div>
+        </div>
+
+        <div class="resume-sec">
+          <h2>Projects &amp; Hackathon Experience</h2>
+          <div class="resume-item">
+            <div class="resume-row"><span>Avanthi Digital Notice Board (College Hackathon Team Project)</span></div>
+            <div>Collaboratively built a real-time campus announcement portal with Admin/Student login, bilingual interface, and student activity tracking (HTML5, CSS3, JavaScript, Firebase, GitHub Pages).</div>
+          </div>
+          <div class="resume-item">
+            <div class="resume-row"><span>Tactical Comms Trainer: Decision-Making Under EW Blackouts (SIH 2026 – SIH26248)</span></div>
+            <div>Designed a 2D map tactical communications training concept simulating electronic warfare signal blackouts and automated After-Action Review reporting.</div>
+          </div>
+          <div class="resume-item">
+            <div class="resume-row"><span>Smart Medical Waste System (SIH 2026 – SIH26115)</span></div>
+            <div>Developed a point-of-care biomedical waste tracking and segregation workflow featuring QR/RFID scanning, AI mismatch alerts, and supervisor analytics.</div>
+          </div>
+        </div>
+
+        <div class="resume-sec">
+          <h2>Core Focus Areas</h2>
+          <p>
+            Web Development (HTML5, CSS3, JavaScript, Firebase) • Data Science &amp; Analytics Foundations (Python, Data Analysis) • Programming (C, Python) • Tools (Git, GitHub Pages, VS Code, Google Colab)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyEmail() {
+      var email = 'meenakshicheepurupalli3@gmail.com';
+      var toast = document.getElementById('copyToast');
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(function () {
+          toast.textContent = '✓ Copied ' + email + ' to clipboard';
+          setTimeout(function () { toast.textContent = ''; }, 2500);
+        });
+      } else {
+        var temp = document.createElement('input');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        toast.textContent = '✓ Copied ' + email + ' to clipboard';
+        setTimeout(function () { toast.textContent = ''; }, 2500);
+      }
+    }
+
+    function openResumeModal() {
+      document.getElementById('resumeModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resumeModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+</body>
+</html>
