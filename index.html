@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheepurupalli Meenakshi | Portfolio</title>
+  <meta name="description" content="Portfolio of Cheepurupalli Meenakshi — B.Tech 2nd Year CSE (Data Science) student at Avanthi Institute of Engineering & Technology." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            slatecard: '#0f1623',
+            slateborder: '#1e293b',
+            accent: '#38bdf8',
+            accent2: '#818cf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 32%),
+        radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.08), transparent 35%);
+    }
+    .glass-card {
+      background: rgba(15, 22, 35, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -12px rgba(2, 132, 199, 0.22);
+    }
+    .grid-bg {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resumePrintable, #resumePrintable * {
+        visibility: visible;
+      }
+      #resumePrintable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#" class="font-mono text-lg font-semibold tracking-tight text-white">
+        meena<span class="text-sky-400">.dev</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#projects" class="transition hover:text-sky-400">Live Projects</a>
+        <a href="#sih" class="transition hover:text-sky-400">SIH 2026</a>
+        <a href="#skills" class="transition hover:text-sky-400">Skills</a>
+        <a href="#education" class="transition hover:text-sky-400">Education</a>
+        <a href="#contact" class="transition hover:text-sky-400">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openResumeModal()" class="rounded-lg border border-sky-400/40 bg-sky-400/10 px-4 py-2 font-mono text-xs font-medium text-sky-300 transition hover:bg-sky-400/20">
+          Resume
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-slate-800/70 grid-bg">
+    <div class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium text-emerald-300 mb-6">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+        </span>
+        Open to Web Development, Data Analyst & Data Science Internships
+      </div>
+
+      <h1 class="max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl leading-tight">
+        Hi, I’m <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">Cheepurupalli Meenakshi</span>
+      </h1>
+
+      <p class="mt-4 font-mono text-sm sm:text-base text-sky-300/90">
+        B.Tech 2nd Year – CSE (Data Science) | Web Developer & Aspiring Data Scientist
+      </p>
+
+      <p class="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-slate-300">
+        I’m a 2nd-year B.Tech Computer Science & Data Science student at <span class="text-white font-medium">Avanthi Institute of Engineering & Technology</span> (Makavarapalem, Anakapalli) with a <span class="text-sky-300 font-semibold">9.3 CGPA</span>. My goal is to grow as a Web Developer, Data Analyst, and Data Scientist—building practical web applications and data-driven solutions while continuously mastering new technologies.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <button onclick="openResumeModal()" class="rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400">
+          View / Download Resume
+        </button>
+        <a href="https://github.com/Meenakshiliki" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-white">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="#contact" class="rounded-xl border border-slate-700 bg-slate-900/50 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-sky-400/50 hover:text-white">
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / Live Deployments -->
+  <section id="projects" class="mx-auto max-w-6xl px-6 py-20 border-b border-slate-800/70">
+    <div class="mb-10">
+      <p class="font-mono text-xs uppercase tracking-widest text-sky-400">01 / Live Deployments</p>
+      <h2 class="mt-2 text-3xl font-bold text-white">Featured Web Application</h2>
+      <p class="mt-2 text-sm text-slate-400">Collaboratively built & deployed live for real campus usage.</p>
